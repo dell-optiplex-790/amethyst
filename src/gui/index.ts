@@ -455,8 +455,6 @@ export function _gui_init(kernel: amtKernel) {
         if(config.kdbg) {
             log(tHandle, 'gui init finished');
             console.log('[kdbg] gui init finished');
-        } else {
-            tHandle.write('Done!');
         }
     }
 }
