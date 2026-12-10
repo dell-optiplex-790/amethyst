@@ -140,12 +140,12 @@ export function _CreateProcess(kernel: amtKernel) {
         }
         setTimeout(async function() {
             if(typeof keProcessFunction == 'string') {
-                eval(keProcessFunction)(ctx);
+                (0, eval)(keProcessFunction)(ctx);
             } else if(typeof keProcessFunction == 'function') {
                 keProcessFunction(ctx);
             } else if(keProcessFunction instanceof Uint8Array) {
                 if(bin && text) {
-                    eval(text)(ctx);
+                    (0, eval)(text)(ctx);
                 } else {
                     return null;
                 }
@@ -178,26 +178,26 @@ export function _LoadLibrary(kernel: amtKernel, _ctx: amtContext, keUserHandle: 
             }
             var user = keResolveHandle(keUserHandle);
             if(!user) {
-                return null;
+                return resolve(null);
             }
             
             if(typeof user.uid != 'number') {
-                return null;
+                return resolve(null);
             }
             var ctx: amtContext;
             var bin: Record<string, Uint8Array> | null, text: string = '';
             if(keProcessFunction instanceof Uint8Array) {
                 bin = loadbin(keProcessFunction);
                 if(!bin) {
-                    return null;
+                    return resolve(null);
                 }
                 if(!bin.text) {
-                    return null;
+                    return resolve(null);
                 }
                 ctx = CreateContext(keUserHandle, keProcessHandle, bin, _ctx);
                 text = stringify(bin.text);
                 if(bin && text) {
-                    var res = eval(text)(ctx);
+                    var res = (0, eval)(text)(ctx);
                     if(res instanceof Promise) {
                         res.then(() => {
                             resolve(null);
@@ -212,7 +212,7 @@ export function _LoadLibrary(kernel: amtKernel, _ctx: amtContext, keUserHandle: 
                 ctx = CreateContext(keUserHandle, keProcessHandle, null, _ctx);
                 var res;
                 if(typeof keProcessFunction == 'string') {
-                    res = eval(keProcessFunction)(ctx);
+                    res = (0, eval)(keProcessFunction)(ctx);
                 } else if(typeof keProcessFunction == 'function') {
                     res = keProcessFunction(ctx);
                 } else {

@@ -39,7 +39,11 @@ export function _amtTerminateSystem(kernel: amtKernel, keUserIdentifier: number,
             // fallback
             throw errorCode;
         }
-        if(keUserIdentifier != 0) {
+        const user = keResolveHandle<__user>(keUserIdentifier);
+        if(!user) {
+            return -0x21400000;
+        }
+        if(user.uid != 0) {
             return -0x21400000;
         }
         kernel.running = false;
@@ -187,7 +191,7 @@ function _kernel_init(kernel: amtKernel) {
                             (_amtTerminateSystem(kernel, 0, 0))(file);
                             return reject(file);
                         }
-                        res = eval(await file.text())(ctx, {tHandle: kernel.tty, gui_init: _gui_init(kernel), log, bindings});
+                        res = (0, eval)(await file.text())(ctx, {tHandle: kernel.tty, gui_init: _gui_init(kernel), log, bindings});
                     }
 
                     if(res instanceof Promise) {
