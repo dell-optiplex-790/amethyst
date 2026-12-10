@@ -9,7 +9,8 @@ function RamDrive(mount: string) {
         mount: mount,
         readDir: async function(path: string) {
             return Object.keys(ramFS).filter(k => {
-                return k.split('/').length == (path == '' ? 1 : path.split('/').length + 1)
+                return k.startsWith(path == '' ? '' : path + '/') &&
+                       k.split('/').length == (path == '' ? 1 : path.split('/').length + 1);
             });
         },
         readFile: async function(path: string) {
@@ -43,7 +44,8 @@ function LocalStorageDrive(mount: string) {
         mount: mount,
         readDir: async function(path: string) {
             return Object.keys(localStorage).filter(k => k.startsWith(mount + ':')).map(e => e.slice(mount.length + 1)).filter(k => {
-                return k.split('/').length == (path == '' ? 1 : path.split('/').length + 1)
+                return k.startsWith(path == '' ? '' : path + '/') &&
+                       k.split('/').length == (path == '' ? 1 : path.split('/').length + 1);
             });
         },
         readFile: async function(path: string) {
